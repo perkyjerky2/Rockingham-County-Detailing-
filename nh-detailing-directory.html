@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southeastern NH Auto Detailing Directory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 1.1em;
+        }
+
+        .search-filter {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        select {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .town-section {
+            margin-bottom: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .town-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .town-name {
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .business-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .businesses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .business-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .business-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .business-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .business-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .business-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+            padding-right: 30px;
+        }
+
+        .mobile-badge {
+            display: inline-block;
+            background: #48bb78;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.75em;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+
+        .business-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #4a5568;
+            font-size: 0.95em;
+        }
+
+        .info-icon {
+            color: #667eea;
+            font-weight: bold;
+            min-width: 20px;
+        }
+
+        .info-content {
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .info-content a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-content a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+            font-size: 1.2em;
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .businesses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+
+            input[type="text"], select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Southeastern NH Auto Detailing Directory</h1>
+            <p class="subtitle">Comprehensive listing of auto detailing services in Southeastern New Hampshire</p>
+        </header>
+
+        <div class="stats" id="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalBusinesses">0</div>
+                <div class="stat-label">Total Businesses</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalTowns">0</div>
+                <div class="stat-label">Towns Covered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="mobileServices">0</div>
+                <div class="stat-label">Mobile Services</div>
+            </div>
+        </div>
+
+        <div class="search-filter">
+            <input type="text" id="searchInput" placeholder="Search by business name, address, or phone...">
+            <select id="townFilter">
+                <option value="">All Towns</option>
+            </select>
+        </div>
+
+        <div id="directory"></div>
+    </div>
+
+    <script>
+        const detailingData = {
+            "Portsmouth": [
+                { name: "The Buffing Moose Detailing", address: "36 Maplewood Ave, Portsmouth, NH 03801", phone: "(603) 828-6483", website: "thebuffingmoose.com", mobile: false },
+                { name: "CMJ Reconditioning Services LLC (Interior Magic)", address: "199 Middle Rd, Portsmouth, NH 03801", phone: "(603) 988-2935", website: "myinteriormagic.com", mobile: false },
+                { name: "Revive Auto Detailing", address: "70 Heritage Ave, Portsmouth, NH 03801", phone: "(603) 395-7915", website: "revivene.com", mobile: false },
+                { name: "Freddy's Mobile Detailing", address: "Mobile service (Greater Portsmouth area)", phone: "(603) 765-1434", website: "freddysmobiledetail.com", mobile: true }
+            ],
+            "Hampton": [
+                { name: "Detail Works", address: "32 Stickney Ter, Ste 1, Hampton, NH 03842", phone: "(603) 929-4888", website: "detailworks.com", mobile: false },
+                { name: "Prestige & Elite Auto Detailing", address: "38 South Rd, North Hampton, NH 03862", phone: "(978) 457-4465", website: "prestigeandelite.com", mobile: false },
+                { name: "Lavish Auto Spa, LLC", address: "Mobile/Exeter-based; serves Hampton", phone: "(603) 686-0023", website: "Facebook page", mobile: true }
+            ],
+            "Seabrook": [
+                { name: "Black Diamond Auto Care", address: "54 Farm Ln, Seabrook, NH 03874", phone: "(603) 584-9264", website: "black-diamond-auto-care-llc.square.site", mobile: false },
+                { name: "P.S. Auto Detailing", address: "892 Lafayette Rd, Seabrook, NH 03874", phone: "(603) 760-2379", website: "psautonh.com", mobile: false },
+                { name: "Rick's Mobile Detailing", address: "Mobile service (drop-off in Seabrook)", phone: "(603) 767-1407", website: "ricksmobiledetailing.com", mobile: true },
+                { name: "Auto Alchemy Method", address: "Mobile service based in Seabrook, NH", phone: "(603) 918-8220", website: "auto-alchemy-method.square.site", mobile: true },
+                { name: "Toros Customs", address: "85 Ledge Rd, Seabrook, NH 03874", phone: "(978) 690-0977", website: "toroscustoms.org", mobile: false },
+                { name: "Nick's Mobile Detailing", address: "Mobile service (Seabrook, NH)", phone: "(603) 918-9805", website: "Facebook page", mobile: true },
+                { name: "R&K Auto Clean", address: "Mobile service (Seabrook, NH)", phone: "(978) 587-4819", website: "Facebook page", mobile: true },
+                { name: "L.A. Shine", address: "14 Almena Way, Seabrook, NH 03874", phone: "(603) 260-7815", website: "Facebook page", mobile: false }
+            ],
+            "Exeter": [
+                { name: "Platinum Detailing", address: "89 High Street, Exeter, NH 03833", phone: "(603) 969-6421", website: "Facebook page", mobile: false },
+                { name: "Lavish Auto Spa, LLC", address: "Exeter, NH (mobile)", phone: "(603) 686-0023", website: "Facebook page", mobile: true },
+                { name: "Clean Monster Auto Wash", address: "94 Portsmouth Ave, Exeter, NH 03833", phone: "(603) 583-4698", website: "cleanmonsterautowash.com", mobile: false }
+            ],
+            "Stratham": [
+                { name: "Wicked Clean", address: "Stratham, NH 03885 (mobile unit)", phone: "(603) 686-6565", website: "Facebook page", mobile: true },
+                { name: "Revive Auto Detailing", address: "Mobile service (Stratham area)", phone: "(603) 395-7915", website: "revivene.com", mobile: true },
+                { name: "Pro Mobile Detailers", address: "Mobile service (Seacoast NH)", phone: "(855) 646-9227", website: "promobiledetail.com", mobile: true }
+            ],
+            "Greenland": [
+                { name: "Revive Auto Detailing", address: "759 Portsmouth Ave, Greenland, NH 03840", phone: "(603) 395-7915", website: "revivene.com", mobile: false },
+                { name: "Revolution Detailing, LLC", address: "9 Autumn Pond Park, Greenland, NH 03840", phone: "(603) 373-0133", website: "revolutionautosalon.com", mobile: false }
+            ],
+            "Newmarket": [
+                { name: "Pro Mobile Detailers", address: "37 Spring St, Apt A, Newmarket, NH 03857", phone: "(855) 646-9227", website: "promobiledetail.com", mobile: true },
+                { name: "Prowash Carwash & Detail", address: "80 Exeter Rd, Newmarket, NH 03857", phone: "(603) 659-1071", website: "pro-wash.com", mobile: false }
+            ],
+            "North Hampton": [
+                { name: "Autoshine Detailing (Prowash)", address: "22 Lafayette Rd, North Hampton, NH 03862", phone: "(603) 964-7291", website: "autoshinedetailing.org", mobile: false },
+                { name: "Prowash Carwash & Detail Center", address: "22A Lafayette Rd, North Hampton, NH 03862", phone: "(603) 964-7291", website: "autoshinedetailing.org", mobile: false },
+                { name: "Sunrise Detailing, LLC", address: "115 Lafayette Rd Unit 40, North Hampton, NH 03862", phone: "(603) 942-0076", website: "Facebook page", mobile: false },
+                { name: "Detailing Center at CARSNH", address: "172 Lafayette Rd, North Hampton, NH 03862", phone: "(603) 964-2833", website: "carsnh.com", mobile: false },
+                { name: "Performance Detail Services", address: "North Hampton, NH (mobile unit)", phone: "(603) 918-XXXX", website: "Facebook page", mobile: true }
+            ],
+            "Rye": [
+                { name: "Rye Auto Detailing", address: "14D Sagamore Rd, Rye, NH 03870", phone: "(603) 431-5540", website: "n/a", mobile: false },
+                { name: "Revive Auto Detailing", address: "Mobile service (Rye area)", phone: "(603) 395-7915", website: "revivene.com", mobile: true }
+            ],
+            "Derry": [
+                { name: "Pine Hill Auto, LLC", address: "257 Rockingham Rd, Derry, NH 03038", phone: "(603) 965-3341", website: "n/a", mobile: false },
+                { name: "Royal T Carwash & Detail Center", address: "20 Folsom Rd, Derry, NH 03038", phone: "(603) 425-6844", website: "royaltcarwash.com", mobile: false },
+                { name: "Clear View Auto Detailing", address: "Mobile service (Derry, NH)", phone: "(603) 438-4546", website: "clearviewautodetailing.com", mobile: true },
+                { name: "Dante's Detailing", address: "Serving Derry/Londonderry", phone: "(603) 505-9922", website: "Facebook page", mobile: true },
+                { name: "Next Level Mobile Detailing", address: "Mobile service (Greater Derry)", phone: "(603) 278-8380", website: "Facebook page", mobile: true }
+            ],
+            "Londonderry": [
+                { name: "Gem's Auto Detailing", address: "Base at Circle T Car Wash, Londonderry, NH", phone: "(603) 553-3968", website: "gemsautodetailing.com", mobile: false },
+                { name: "Goodfellas Auto Detailing", address: "33 Londonderry Rd Unit 6, Londonderry, NH 03053", phone: "(603) 505-4580", website: "Facebook page", mobile: false },
+                { name: "Precision Detailing", address: "Londonderry, NH (mobile)", phone: "(603) 716-7677", website: "godaddysites.com page", mobile: true },
+                { name: "Edward's Mobile Car Cleaning", address: "9 Albany Ave, Londonderry, NH 03053", phone: "(603) 437-5965", website: "n/a", mobile: true }
+            ],
+            "Windham": [
+                { name: "Detailing By Pat, LLC", address: "103 Kendall Pond Rd, Windham, NH 03087", phone: "(603) 440-8666", website: "detailingbypat.com", mobile: false },
+                { name: "Exclusive Auto Sales & Service", address: "9 Rockingham Rd, Windham, NH 03087", phone: "(603) 864-8235", website: "exclusiveautosalesnh.com", mobile: false },
+                { name: "Next Level Mobile Detailing", address: "Mobile service (Windham area)", phone: "(603) 233-6621", website: "Facebook page", mobile: true }
+            ],
+            "Salem": [
+                { name: "Alexander's Detailing", address: "354 North Broadway, Salem, NH 03079", phone: "(603) 952-4660", website: "alexanderdetailing.com", mobile: false },
+                { name: "Spiffy's Auto Detailing", address: "280 Main St, Salem, NH 03079", phone: "(603) 234-3344", website: "spiffysdetailing.com", mobile: false },
+                { name: "Hillz Auto Detailing", address: "51 Pelham Rd, Salem, NH 03079", phone: "(603) 235-0453", website: "Facebook page", mobile: false },
+                { name: "Ideal Auto Spa", address: "Mobile service (Plaistow/Salem region)", phone: "(978) 228-2144", website: "idealautospa.com", mobile: true },
+                { name: "Tint World – Detailing", address: "324 S. Broadway, Salem, NH 03079", phone: "(603) 685-0131", website: "tintworld.com", mobile: false }
+            ],
+            "Atkinson": [
+                { name: "Precise Details NH", address: "4½ Hawthorne Ave, Atkinson, NH 03811", phone: "(978) 857-3319", website: "Facebook page", mobile: false },
+                { name: "Detailing By Pat, LLC", address: "Serves Atkinson (Windham base)", phone: "(603) 440-8666", website: "detailingbypat.com", mobile: true }
+            ],
+            "Plaistow": [
+                { name: "CarTech Plus – Detailing", address: "77 Plaistow Rd, Plaistow, NH 03865", phone: "(603) 974-7969", website: "cartechplus.com", mobile: false },
+                { name: "Walsh Truck & Auto – Detailing", address: "2 Danville Rd, Plaistow, NH 03865", phone: "(603) 819-4325", website: "walshtruckandauto.com", mobile: false },
+                { name: "Leavitt Auto & Truck – Detailing", address: "103 Plaistow Rd, Plaistow, NH 03865", phone: "(603) 974-1369", website: "leavittauto.com", mobile: false },
+                { name: "Ideal Auto Spa", address: "Mobile service (Plaistow/Salem area)", phone: "(978) 228-2144", website: "idealautospa.com", mobile: true }
+            ],
+            "Hampstead": [
+                { name: "Detailing By Pat, LLC", address: "Serves Hampstead (Windham base)", phone: "(603) 440-8666", website: "detailingbypat.com", mobile: true },
+                { name: "East Coast Custom Detailing", address: "Hampstead, NH (mobile unit)", phone: "(603) 489-2425", website: "Facebook page", mobile: true },
+                { name: "Exclusive Auto Sales & Service", address: "Windham/Plaistow line – serves Hampstead", phone: "(603) 864-8235", website: "See Windham", mobile: false }
+            ],
+            "Sandown": [
+                { name: "Uber Reflections LLC", address: "3 Valerie Way Unit 4, Sandown, NH 03873", phone: "(603) 210-4194", website: "Facebook page", mobile: false },
+                { name: "Detailing By Pat, LLC", address: "Serves Sandown (Windham base)", phone: "(603) 440-8666", website: "detailingbypat.com", mobile: true }
+            ],
+            "Danville": [
+                { name: "Revolution Detailing, LLC", address: "Serves Danville (Greenland base)", phone: "(603) 373-0133", website: "revolutionautosalon.com", mobile: true },
+                { name: "Detailing By Pat, LLC", address: "Serves Danville (Windham base)", phone: "(603) 440-8666", website: "detailingbypat.com", mobile: true }
+            ],
+            "Kingston / East Kingston": [
+                { name: "Lavish Auto Spa, LLC", address: "Exeter-based; serves Kingston/E. Kingston", phone: "(603) 686-0023", website: "Facebook page", mobile: true },
+                { name: "Dame's Detailing", address: "Kingston, NH (mobile service)", phone: "(603) 702-2627", website: "Facebook page", mobile: true },
+                { name: "603 Auto Detailing & Hand Wash", address: "2 Puzzle Ln, Unit 4, Newton, NH 03858", phone: "(603) 605-1930", website: "n/a", mobile: false }
+            ],
+            "Brentwood": [
+                { name: "Lavish Auto Spa, LLC", address: "Exeter-based; serves Brentwood", phone: "(603) 686-0023", website: "Facebook page", mobile: true },
+                { name: "Revolution Detailing, LLC", address: "Greenland-based; serves Brentwood", phone: "(603) 373-0133", website: "revolutionautosalon.com", mobile: true }
+            ],
+            "Epping": [
+                { name: "Lavish Auto Spa, LLC", address: "Exeter-based; serves Epping", phone: "(603) 686-0023", website: "Facebook page", mobile: true },
+                { name: "New England Auto Spa", address: "Nottingham-based; mobile in Epping", phone: "(603) 706-0673", website: "nedetail.com", mobile: true },
+                { name: "Dana's Detailing", address: "342 Main St, Fremont, NH 03044", phone: "(603) 819-8519", website: "n/a", mobile: false }
+            ],
+            "Raymond / Nottingham / Northwood / Newfields": [
+                { name: "New England Auto Spa", address: "Nottingham, NH – mobile detailing", phone: "(603) 706-0673", website: "nedetail.com", mobile: true },
+                { name: "Revive Auto Detailing", address: "Greenland/Portsmouth-based; serves area", phone: "(603) 395-7915", website: "revivene.com", mobile: true },
+                { name: "The Detailing Smith", address: "Northwood, NH (mobile veteran-owned)", phone: "(703) 297-9314", website: "Facebook page", mobile: true },
+                { name: "Dr. Detail Mobile Detailing", address: "Serves NH Seacoast & Lakes (Northwood-based)", phone: "(603) 534-0202", website: "drdetailnh.com", mobile: true }
+            ]
+        };
+
+        function renderDirectory(filteredData = detailingData) {
+            const directory = document.getElementById('directory');
+            directory.innerHTML = '';
+
+            const towns = Object.keys(filteredData);
+            
+            if (towns.length === 0) {
+                directory.innerHTML = '<div class="no-results">No businesses found matching your search criteria.</div>';
+                return;
+            }
+
+            towns.forEach(town => {
+                const businesses = filteredData[town];
+                if (businesses.length === 0) return;
+
+                const section = document.createElement('div');
+                section.className = 'town-section';
+
+                const header = document.createElement('div');
+                header.className = 'town-header';
+                header.innerHTML = `
+                    <div class="town-name">${town}</div>
+                    <div class="business-count">${businesses.length} ${businesses.length === 1 ? 'Business' : 'Businesses'}</div>
+                `;
+
+                const grid = document.createElement('div');
+                grid.className = 'businesses-grid';
+
+                businesses.forEach(business => {
+                    const card = document.createElement('div');
+                    card.className = 'business-card';
+
+                    const websiteLink = business.website && business.website !== 'n/a' && business.website !== 'Facebook page' && business.website !== 'See Windham' && business.website !== 'godaddysites.com page'
+                        ? `<a href="https://${business.website}" target="_blank">${business.website}</a>`
+                        : business.website;
+
+                    card.innerHTML = `
+                        <div class="business-name">
+                            ${business.name}
+                            ${business.mobile ? '<span class="mobile-badge">MOBILE</span>' : ''}
+                        </div>
+                        <div class="business-info">
+                            <div class="info-row">
+                                <span class="info-icon">📍</span>
+                                <span class="info-content">${business.address}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-icon">📞</span>
+                                <span class="info-content"><a href="tel:${business.phone}">${business.phone}</a></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-icon">🌐</span>
+                                <span class="info-content">${websiteLink}</span>
+                            </div>
+                        </div>
+                    `;
+
+                    grid.appendChild(card);
+                });
+
+                section.appendChild(header);
+                section.appendChild(grid);
+                directory.appendChild(section);
+            });
+        }
+
+        function updateStats() {
+            let totalBusinesses = 0;
+            let mobileServices = 0;
+
+            Object.values(detailingData).forEach(businesses => {
+                totalBusinesses += businesses.length;
+                mobileServices += businesses.filter(b => b.mobile).length;
+            });
+
+            document.getElementById('totalBusinesses').textContent = totalBusinesses;
+            document.getElementById('totalTowns').textContent = Object.keys(detailingData).length;
+            document.getElementById('mobileServices').textContent = mobileServices;
+        }
+
+        function populateTownFilter() {
+            const select = document.getElementById('townFilter');
+            const towns = Object.keys(detailingData).sort();
+
+            towns.forEach(town => {
+                const option = document.createElement('option');
+                option.value = town;
+                option.textContent = town;
+                select.appendChild(option);
+            });
+        }
+
+        function filterDirectory() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const selectedTown = document.getElementById('townFilter').value;
+
+            const filtered = {};
+
+            Object.keys(detailingData).forEach(town => {
+                if (selectedTown && town !== selectedTown) return;
+
+                const businesses = detailingData[town].filter(business => {
+                    if (!searchTerm) return true;
+
+                    return business.name.toLowerCase().includes(searchTerm) ||
+                           business.address.toLowerCase().includes(searchTerm) ||
+                           business.phone.includes(searchTerm) ||
+                           business.website.toLowerCase().includes(searchTerm);
+                });
+
+                if (businesses.length > 0) {
+                    filtered[town] = businesses;
+                }
+            });
+
+            renderDirectory(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterDirectory);
+        document.getElementById('townFilter').addEventListener('change', filterDirectory);
+
+        // Initialize
+        updateStats();
+        populateTownFilter();
+        renderDirectory();
+    </script>
+</body>
+</html>
